@@ -1,280 +1,191 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Wealth - Hesap Silme ve Gizlilik Politikası</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            line-height: 1.6;
-            color: #333;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 40px 20px;
-        }
-        .card {
-            background: white;
-            border-radius: 16px;
-            padding: 40px;
-            margin-bottom: 24px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-        }
-        h1 {
-            color: #667eea;
-            margin-bottom: 8px;
-            font-size: 28px;
-        }
-        h2 {
-            color: #333;
-            margin: 24px 0 16px;
-            font-size: 20px;
-            border-bottom: 2px solid #667eea;
-            padding-bottom: 8px;
-        }
-        h3 {
-            color: #555;
-            margin: 16px 0 8px;
-            font-size: 16px;
-        }
-        p, li {
-            color: #666;
-            margin-bottom: 12px;
-        }
-        ul, ol {
-            margin-left: 24px;
-            margin-bottom: 16px;
-        }
-        .highlight {
-            background: #f0f4ff;
-            border-left: 4px solid #667eea;
-            padding: 16px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .warning {
-            background: #fff3cd;
-            border-left: 4px solid #ffc107;
-            padding: 16px;
-            margin: 16px 0;
-            border-radius: 0 8px 8px 0;
-        }
-        .steps {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 16px 0;
-        }
-        .steps ol {
-            margin-bottom: 0;
-        }
-        .app-name {
-            font-weight: bold;
-            color: #667eea;
-        }
-        .footer {
-            text-align: center;
-            color: rgba(255,255,255,0.8);
-            padding: 20px;
-            font-size: 14px;
-        }
-        .lang-switch {
-            text-align: right;
-            margin-bottom: 16px;
-        }
-        .lang-switch a {
-            color: #667eea;
-            text-decoration: none;
-            padding: 8px 16px;
-            border: 1px solid #667eea;
-            border-radius: 20px;
-            font-size: 14px;
-        }
-        .lang-switch a:hover {
-            background: #667eea;
-            color: white;
-        }
-        .contact {
-            background: #e8f5e9;
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 16px;
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Wealth (Servetim) - Gizlilik Politikası ve Veri Silme</title>
+<meta name="description" content="My Wealth (Servetim) gizlilik politikası, toplanan veriler ve hesap/veri silme talimatları.">
+<style>
+  :root{--g:#10b981;--gd:#047857;--bg:#f3f6f5;--card:#fff;--tx:#1f2933;--mu:#5b6772;--bd:#e3e9e7}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Ubuntu,sans-serif;line-height:1.65;color:var(--tx);background:var(--bg)}
+  header{background:linear-gradient(160deg,#064e3b,#047857 60%,#10b981);color:#fff;padding:48px 20px 88px}
+  .wrap{max-width:820px;margin:0 auto}
+  header .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{font-weight:800;font-size:20px}
+  .lang button{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:20px;padding:6px 14px;font-size:14px;cursor:pointer}
+  .lang button.on{background:#fff;color:var(--gd)}
+  header h1{font-size:32px;line-height:1.2;margin-top:28px}
+  header p{color:#d1fae5;margin-top:8px}
+  main{margin-top:-56px;padding:0 16px 40px}
+  .card{background:var(--card);border-radius:18px;padding:32px;box-shadow:0 10px 30px rgba(6,78,59,.08);margin-bottom:20px}
+  h2{font-size:21px;margin:28px 0 12px;color:var(--gd)}
+  .card>div>h2:first-child{margin-top:0}
+  h3{font-size:16px;margin:18px 0 6px}
+  p,li{color:var(--mu);margin-bottom:8px}
+  ul,ol{margin-left:22px;margin-bottom:12px}
+  strong{color:var(--tx)}
+  .steps{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:18px 18px 10px}
+  .note{background:#fffbeb;border-left:4px solid #f59e0b;border-radius:0 10px 10px 0;padding:14px 16px;margin:14px 0}
+  table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:15px}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--mu)}
+  th{color:var(--tx);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+  a{color:var(--gd)}
+  .muted{font-size:13px;color:#8a959e;margin-top:20px}
+  footer{text-align:center;color:#8a959e;font-size:13px;padding:10px 0 30px}
+  [data-l]{display:none}
+  body.tr [data-l=tr],body.en [data-l=en]{display:block}
+  @media(max-width:600px){.card{padding:22px}header h1{font-size:26px}table{font-size:14px}}
+</style>
 </head>
-<body>
-    <div class="container">
-        <div class="card">
-            <div class="lang-switch">
-                <a href="#english" onclick="showEnglish()">English</a>
-            </div>
-            
-            <div id="turkish">
-                <h1>💰 My Wealth (Servetim)</h1>
-                <p>Kişisel Servet Takip Uygulaması</p>
+<body class="tr">
+<header><div class="wrap">
+  <div class="top"><div class="brand">💰 My Wealth · Servetim</div>
+    <div class="lang"><button id="b-tr" class="on" onclick="setLang('tr')">Türkçe</button> <button id="b-en" onclick="setLang('en')">English</button></div></div>
+  <h1 data-l="tr">Gizlilik Politikası ve Veri Silme</h1>
+  <h1 data-l="en">Privacy Policy and Data Deletion</h1>
+  <p data-l="tr">Son güncelleme: 23 Kasım 2026 · Sürüm 2.0</p>
+  <p data-l="en">Last updated: November 23, 2026 · Version 2.0</p>
+</div></header>
 
-                <h2>📋 Hesap Silme Talimatları</h2>
-                
-                <p><span class="app-name">My Wealth</span> uygulamasında hesabınızı ve tüm verilerinizi silmek için aşağıdaki adımları izleyin:</p>
+<main><div class="wrap">
 
-                <div class="steps">
-                    <ol>
-                        <li>Uygulamayı açın</li>
-                        <li><strong>Ayarlar</strong> (⚙️) ekranına gidin</li>
-                        <li>En alta kaydırın</li>
-                        <li><strong>"Verileri Sıfırla"</strong> butonuna tıklayın</li>
-                        <li>Onay iletişim kutusunda <strong>"Onayla"</strong> butonuna tıklayın</li>
-                    </ol>
-                </div>
+<!-- ======================= TÜRKÇE ======================= -->
+<div class="card"><div data-l="tr">
+  <p><strong>My Wealth (Servetim)</strong>, Nova Orion tarafından geliştirilen bir kişisel servet takip uygulamasıdır (paket adı: com.my_wealth). Bu politika hangi verileri işlediğimizi, nerede saklandığını ve nasıl silebileceğinizi açıklar. Uygulama <strong>hesap açmadan</strong> kullanılabilir; finansal verileriniz varsayılan olarak yalnızca cihazınızda tutulur.</p>
 
-                <div class="highlight">
-                    <strong>Bu işlem şunları silecektir:</strong>
-                    <ul>
-                        <li>Tüm servet kayıtlarınız</li>
-                        <li>Kullanıcı profiliniz</li>
-                        <li>Uygulama ayarlarınız</li>
-                        <li>Google hesap bağlantınız</li>
-                        <li>Bulutta saklanan verileriniz (Firebase)</li>
-                    </ul>
-                </div>
+  <h2>🗑️ Hesabınızı ve verilerinizi silme</h2>
+  <div class="steps"><ol>
+    <li>Uygulamayı açın ve alttaki <strong>Profil</strong> sekmesine dokunun</li>
+    <li>Sayfanın en altına kaydırın</li>
+    <li><strong>"Verileri Sıfırla"</strong> seçeneğine dokunun</li>
+    <li>Onay penceresinde <strong>"Hepsini sil"</strong> butonuna dokunun</li>
+  </ol></div>
+  <p>Bu işlem şunları siler: tüm servet kayıtları, hedefler, düzenli ödemeler, varlık dağılımı, enflasyon kayıtları, profiliniz, uygulama ayarları ve PIN/desen kilidi. Google hesabınızı bağladıysanız <strong>buluttaki (Firebase Firestore) yedeğiniz de hemen silinir</strong> ve oturumunuz kapatılır.</p>
+  <div class="note"><strong>⚠️ Uyarı:</strong> Bu işlem geri alınamaz.</div>
+  <p><strong>Uygulamaya erişiminiz yoksa</strong> (örneğin uygulamayı sildiyseniz) bulut yedeğinizin silinmesini e-postayla isteyebilirsiniz: <a href="mailto:nova.orion.dev@gmail.com?subject=My%20Wealth%20veri%20silme%20talebi">nova.orion.dev@gmail.com</a>. Konuya "veri silme talebi" yazın ve Google hesabınızın e-posta adresini belirtin. Talepler en geç 30 gün içinde işlenir. Uygulamayı cihazdan kaldırmak, cihazdaki tüm verileri de siler.</p>
 
-                <div class="warning">
-                    <strong>⚠️ Uyarı:</strong> Bu işlem geri alınamaz. Tüm verileriniz kalıcı olarak silinecektir.
-                </div>
+  <h2>📋 İşlenen veriler</h2>
+  <table>
+    <tr><th>Veri</th><th>Amaç</th><th>Nerede</th></tr>
+    <tr><td>Girdiğiniz finansal bilgiler (varlık/borç tutarları, kategoriler, hedefler, düzenli ödemeler, notlar)</td><td>Uygulamanın temel işlevi</td><td>Cihazınızda; Google ile yedekleme açıksa Firestore'da</td></tr>
+    <tr><td>Profil (ad, doğum tarihi, para birimi, dil, tema tercihleri)</td><td>Kişiselleştirme ve hesaplamalar (ör. emeklilik yaşı)</td><td>Cihazınızda; yedekleme açıksa Firestore'da</td></tr>
+    <tr><td>Google hesap bilgileri (isteğe bağlı): ad, e-posta, profil fotoğrafı, Google kullanıcı kimliği</td><td>Giriş ve bulut yedeği</td><td>Firebase Authentication / Firestore</td></tr>
+    <tr><td>Reklam kimliği, IP adresi, cihaz bilgileri</td><td>Reklam gösterimi, ölçüm ve dolandırıcılık önleme</td><td>Reklam sağlayıcıları (aşağıda)</td></tr>
+  </table>
+  <p>PIN kodu ve desen yalnızca tuzlanmış özet (hash) olarak cihazınızda saklanır; <strong>buluta veya yedek dosyalarına asla gönderilmez</strong>. Parmak izi doğrulaması tamamen Android sistemi tarafından yapılır; biyometrik verilerinize erişmeyiz.</p>
 
-                <h2>🔒 Gizlilik Politikası</h2>
+  <h2>🔐 Saklama ve güvenlik</h2>
+  <ul>
+    <li><strong>Cihazda:</strong> Finansal verileriniz cihazınızda AES-256 ile şifrelenerek saklanır.</li>
+    <li><strong>Bulut yedeği (isteğe bağlı):</strong> Google ile giriş yaptığınızda verileriniz, yalnızca sizin hesabınızın erişebildiği bir Firebase Firestore kaydında saklanır. Aktarım HTTPS ile şifrelenir; Google verileri sunucularında şifreli olarak tutar.</li>
+    <li><strong>Dışa aktarma:</strong> Yedek dosyası veya PDF rapor oluşturduğunuzda dosya sizin seçtiğiniz yere/uygulamaya paylaşılır; bu dosyalar bize gönderilmez.</li>
+    <li>Verileriniz siz silene kadar saklanır.</li>
+  </ul>
 
-                <h3>Toplanan Veriler</h3>
-                <p><span class="app-name">My Wealth</span> uygulaması aşağıdaki verileri toplar:</p>
-                <ul>
-                    <li><strong>Servet Kayıtları:</strong> Girdiğiniz varlık ve borç tutarları</li>
-                    <li><strong>Profil Bilgileri:</strong> Doğum yılı, para birimi tercihi</li>
-                    <li><strong>Google Hesap Bilgileri:</strong> (İsteğe bağlı) E-posta, isim, profil fotoğrafı</li>
-                </ul>
+  <h2>🤝 Üçüncü taraf hizmetler</h2>
+  <p>Verilerinizi <strong>satmayız</strong>. Uygulamanın çalışması için aşağıdaki hizmetler kullanılır; her biri kendi gizlilik politikasına tabidir:</p>
+  <ul>
+    <li><strong>Google Firebase (Authentication, Firestore)</strong> ve <strong>Google Sign-In</strong>: isteğe bağlı giriş ve bulut yedeği. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Politika</a></li>
+    <li><strong>Google AdMob</strong>: reklamlar. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Politika</a></li>
+    <li><strong>Unity LevelPlay (ironSource) ve Unity Ads</strong>: reklam aracılığı ve reklamlar. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Politika</a></li>
+    <li><strong>Frankfurter API</strong>: döviz kurlarını almak için kullanılır; yalnızca para birimi kodu gönderilir, kişisel veri gönderilmez.</li>
+  </ul>
+  <p>Reklam sağlayıcıları reklam kimliğinizi kullanabilir. Kişiselleştirilmiş reklamları Android'de <strong>Ayarlar → Gizlilik → Reklamlar</strong> bölümünden kapatabilir veya reklam kimliğinizi silebilirsiniz. Finansal kayıtlarınız reklam sağlayıcılarıyla <strong>paylaşılmaz</strong>.</p>
 
-                <h3>Verilerin Saklanması</h3>
-                <ul>
-                    <li><strong>Yerel Depolama:</strong> Verileriniz cihazınızda AES-256 şifreleme ile güvenli şekilde saklanır</li>
-                    <li><strong>Bulut Depolama:</strong> Google hesabınızı bağladığınızda veriler Firebase Firestore'da şifreli olarak saklanır</li>
-                </ul>
+  <h2>📱 İzinler</h2>
+  <ul>
+    <li><strong>İnternet:</strong> döviz kurları, bulut yedeği ve reklamlar için</li>
+    <li><strong>Bildirimler:</strong> yalnızca siz açarsanız, ödeme ve güncelleme hatırlatmaları için (cihazda oluşturulur)</li>
+    <li><strong>Biyometrik:</strong> yalnızca parmak izi kilidini açarsanız</li>
+  </ul>
 
-                <h3>Veri Paylaşımı</h3>
-                <p>Verileriniz üçüncü taraflarla <strong>paylaşılmaz</strong>. Tüm veriler yalnızca sizin erişiminize açıktır.</p>
+  <h2>👶 Çocuklar</h2>
+  <p>Uygulama 13 yaşın altındaki çocuklara yönelik değildir ve bilerek çocuklardan veri toplamayız.</p>
 
-                <h3>Veri Saklama Süresi</h3>
-                <p>Verileriniz siz silene kadar saklanır. Hesap silme işlemi sonrasında:</p>
-                <ul>
-                    <li>Yerel veriler: Anında silinir</li>
-                    <li>Bulut verileri: 30 gün içinde tamamen silinir</li>
-                </ul>
+  <h2>⚖️ Haklarınız</h2>
+  <p>Verilerinize uygulama içinden erişebilir, düzeltebilir, dışa aktarabilir ve silebilirsiniz. KVKK ve GDPR kapsamındaki diğer talepleriniz için bize e-posta gönderebilirsiniz.</p>
 
-                <h2>📧 İletişim</h2>
-                <div class="contact">
-                    <p>Sorularınız için bizimle iletişime geçebilirsiniz:</p>
-                    <p><strong>Geliştirici:</strong> Nova Orion</p>
-                    <p><strong>E-posta:</strong> nova.orion.dev@gmail.com</p>
-                </div>
+  <h2>🔄 Değişiklikler</h2>
+  <p>Bu politikayı güncelleyebiliriz; güncel sürüm her zaman bu sayfada yayımlanır ve üstteki tarih değişir.</p>
 
-                <p style="margin-top: 24px; font-size: 12px; color: #999;">
-                    Son güncelleme: Aralık 2025
-                </p>
-            </div>
+  <h2>📧 İletişim</h2>
+  <p><strong>Geliştirici:</strong> Nova Orion<br><strong>E-posta:</strong> <a href="mailto:nova.orion.dev@gmail.com">nova.orion.dev@gmail.com</a><br><strong>Web:</strong> <a href="https://novaorion7.github.io/">novaorion7.github.io</a></p>
+</div>
 
-            <div id="english" style="display: none;">
-                <h1>💰 My Wealth</h1>
-                <p>Personal Wealth Tracking Application</p>
+<!-- ======================= ENGLISH ======================= -->
+<div data-l="en">
+  <p><strong>My Wealth (Servetim)</strong> is a personal net worth tracking app developed by Nova Orion (package: com.my_wealth). This policy explains what data we process, where it is stored and how you can delete it. The app works <strong>without an account</strong>; by default your financial data stays only on your device.</p>
 
-                <h2>📋 Account Deletion Instructions</h2>
-                
-                <p>To delete your account and all data in <span class="app-name">My Wealth</span>, follow these steps:</p>
+  <h2>🗑️ Deleting your account and data</h2>
+  <div class="steps"><ol>
+    <li>Open the app and tap the <strong>Profile</strong> tab at the bottom</li>
+    <li>Scroll to the bottom of the page</li>
+    <li>Tap <strong>"Reset Data"</strong></li>
+    <li>Tap <strong>"Delete everything"</strong> in the confirmation dialog</li>
+  </ol></div>
+  <p>This deletes all wealth records, goals, recurring payments, asset allocation, inflation records, your profile, app settings and the PIN/pattern lock. If you linked a Google account, <strong>your cloud backup (Firebase Firestore) is also deleted immediately</strong> and you are signed out.</p>
+  <div class="note"><strong>⚠️ Warning:</strong> This cannot be undone.</div>
+  <p><strong>If you no longer have the app</strong>, you can request deletion of your cloud backup by email: <a href="mailto:nova.orion.dev@gmail.com?subject=My%20Wealth%20data%20deletion%20request">nova.orion.dev@gmail.com</a>. Use the subject "data deletion request" and include the email address of your Google account. Requests are processed within 30 days. Uninstalling the app removes all data stored on the device.</p>
 
-                <div class="steps">
-                    <ol>
-                        <li>Open the application</li>
-                        <li>Go to <strong>Settings</strong> (⚙️)</li>
-                        <li>Scroll to the bottom</li>
-                        <li>Tap <strong>"Reset Data"</strong> button</li>
-                        <li>Tap <strong>"Confirm"</strong> in the confirmation dialog</li>
-                    </ol>
-                </div>
+  <h2>📋 Data we process</h2>
+  <table>
+    <tr><th>Data</th><th>Purpose</th><th>Where</th></tr>
+    <tr><td>Financial information you enter (asset/debt amounts, categories, goals, recurring payments, notes)</td><td>Core app functionality</td><td>On your device; in Firestore if Google backup is on</td></tr>
+    <tr><td>Profile (name, date of birth, currency, language, theme preferences)</td><td>Personalisation and calculations (e.g. retirement age)</td><td>On your device; in Firestore if backup is on</td></tr>
+    <tr><td>Google account info (optional): name, email, profile photo, Google user ID</td><td>Sign-in and cloud backup</td><td>Firebase Authentication / Firestore</td></tr>
+    <tr><td>Advertising ID, IP address, device information</td><td>Showing and measuring ads, fraud prevention</td><td>Ad providers (below)</td></tr>
+  </table>
+  <p>Your PIN and pattern are stored only as a salted hash on your device and are <strong>never sent to the cloud or included in backup files</strong>. Fingerprint authentication is handled entirely by Android; we never access biometric data.</p>
 
-                <div class="highlight">
-                    <strong>This will delete:</strong>
-                    <ul>
-                        <li>All your wealth records</li>
-                        <li>Your user profile</li>
-                        <li>App settings</li>
-                        <li>Google account connection</li>
-                        <li>Cloud-stored data (Firebase)</li>
-                    </ul>
-                </div>
+  <h2>🔐 Storage and security</h2>
+  <ul>
+    <li><strong>On device:</strong> Your financial data is stored encrypted with AES-256.</li>
+    <li><strong>Cloud backup (optional):</strong> When you sign in with Google, your data is stored in a Firebase Firestore record that only your account can access. Data is encrypted in transit (HTTPS) and Google encrypts it at rest.</li>
+    <li><strong>Exports:</strong> Backup files and PDF reports are shared only to the location or app you choose; they are never sent to us.</li>
+    <li>Your data is kept until you delete it.</li>
+  </ul>
 
-                <div class="warning">
-                    <strong>⚠️ Warning:</strong> This action cannot be undone. All your data will be permanently deleted.
-                </div>
+  <h2>🤝 Third-party services</h2>
+  <p>We <strong>do not sell</strong> your data. The app uses the following services, each governed by its own privacy policy:</p>
+  <ul>
+    <li><strong>Google Firebase (Authentication, Firestore)</strong> and <strong>Google Sign-In</strong>: optional sign-in and cloud backup. <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener">Policy</a></li>
+    <li><strong>Google AdMob</strong>: advertising. <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">Policy</a></li>
+    <li><strong>Unity LevelPlay (ironSource) and Unity Ads</strong>: ad mediation and advertising. <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" target="_blank" rel="noopener">Policy</a></li>
+    <li><strong>Frankfurter API</strong>: exchange rates; only a currency code is sent, no personal data.</li>
+  </ul>
+  <p>Ad providers may use your advertising ID. You can opt out of personalised ads or delete your advertising ID in Android <strong>Settings → Privacy → Ads</strong>. Your financial records are <strong>never shared</strong> with ad providers.</p>
 
-                <h2>🔒 Privacy Policy</h2>
+  <h2>📱 Permissions</h2>
+  <ul>
+    <li><strong>Internet:</strong> exchange rates, cloud backup and ads</li>
+    <li><strong>Notifications:</strong> only if you enable them, for payment and update reminders (created on the device)</li>
+    <li><strong>Biometrics:</strong> only if you enable fingerprint lock</li>
+  </ul>
 
-                <h3>Data Collected</h3>
-                <p><span class="app-name">My Wealth</span> collects the following data:</p>
-                <ul>
-                    <li><strong>Wealth Records:</strong> Asset and debt amounts you enter</li>
-                    <li><strong>Profile Information:</strong> Birth year, currency preference</li>
-                    <li><strong>Google Account Info:</strong> (Optional) Email, name, profile photo</li>
-                </ul>
+  <h2>👶 Children</h2>
+  <p>The app is not directed at children under 13, and we do not knowingly collect data from children.</p>
 
-                <h3>Data Storage</h3>
-                <ul>
-                    <li><strong>Local Storage:</strong> Data is securely stored on your device with AES-256 encryption</li>
-                    <li><strong>Cloud Storage:</strong> When you link your Google account, data is stored encrypted in Firebase Firestore</li>
-                </ul>
+  <h2>⚖️ Your rights</h2>
+  <p>You can access, correct, export and delete your data from within the app. For any other request under GDPR or similar laws, email us.</p>
 
-                <h3>Data Sharing</h3>
-                <p>Your data is <strong>never shared</strong> with third parties. All data is accessible only to you.</p>
+  <h2>🔄 Changes</h2>
+  <p>We may update this policy; the current version is always published on this page with the date above.</p>
 
-                <h3>Data Retention</h3>
-                <p>Your data is stored until you delete it. After account deletion:</p>
-                <ul>
-                    <li>Local data: Deleted immediately</li>
-                    <li>Cloud data: Completely deleted within 30 days</li>
-                </ul>
+  <h2>📧 Contact</h2>
+  <p><strong>Developer:</strong> Nova Orion<br><strong>Email:</strong> <a href="mailto:nova.orion.dev@gmail.com">nova.orion.dev@gmail.com</a><br><strong>Web:</strong> <a href="https://novaorion7.github.io/">novaorion7.github.io</a></p>
+</div></div>
 
-                <h2>📧 Contact</h2>
-                <div class="contact">
-                    <p>For questions, contact us:</p>
-                    <p><strong>Developer:</strong> Nova Orion</p>
-                    <p><strong>Email:</strong> nova.orion.dev@gmail.com</p>
-                </div>
+<footer>© 2026 Nova Orion · My Wealth (Servetim)</footer>
+</div></main>
 
-                <p style="margin-top: 24px; font-size: 12px; color: #999;">
-                    Last updated: December 2025
-                </p>
-
-                <div class="lang-switch" style="margin-top: 20px; text-align: left;">
-                    <a href="#turkish" onclick="showTurkish()">Türkçe</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="footer">
-            <p>© 2025 Nova Orion - My Wealth</p>
-        </div>
-    </div>
-
-    <script>
-        function showEnglish() {
-            document.getElementById('turkish').style.display = 'none';
-            document.getElementById('english').style.display = 'block';
-        }
-        function showTurkish() {
-            document.getElementById('turkish').style.display = 'block';
-            document.getElementById('english').style.display = 'none';
-        }
-    </script>
+<script>
+function setLang(l){document.body.className=l;document.documentElement.lang=l;
+  document.getElementById('b-tr').className=l==='tr'?'on':'';document.getElementById('b-en').className=l==='en'?'on':'';
+  history.replaceState(null,'','#'+(l==='tr'?'turkish':'english'));}
+(function(){var h=location.hash;
+  if(h==='#english')return setLang('en');if(h==='#turkish')return setLang('tr');
+  var n=(navigator.language||'tr').toLowerCase();setLang(n.indexOf('tr')===0?'tr':'en');})();
+</script>
 </body>
 </html>
